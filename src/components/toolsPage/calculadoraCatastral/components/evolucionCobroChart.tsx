@@ -71,6 +71,7 @@ const PASO_ESCALA_VERTICAL = 200000;
 
 const buildOptions = (series: SerieConfig[]): ApexCharts.ApexOptions => {
   const baseContent = getCssColor("--color-base-content", "#1f2937");
+  const esTemaOscuro = document.documentElement.getAttribute("data-theme") === "dark";
   const valorMaximo = Math.max(...series.flatMap((item) => item.data), 0);
   const maximoEscala = Math.max(Math.ceil(valorMaximo / PASO_ESCALA_VERTICAL) * PASO_ESCALA_VERTICAL, PASO_ESCALA_VERTICAL);
 
@@ -96,7 +97,13 @@ const buildOptions = (series: SerieConfig[]): ApexCharts.ApexOptions => {
       categories: CATEGORIAS,
       axisBorder: { show: false },
       axisTicks: { show: false },
-      labels: { style: { colors: baseContent } },
+      labels: {
+        style: {
+          colors: baseContent,
+          fontSize: "14px",
+          fontWeight: 600,
+        },
+      },
     },
     yaxis: {
       min: 0,
@@ -104,7 +111,11 @@ const buildOptions = (series: SerieConfig[]): ApexCharts.ApexOptions => {
       tickAmount: maximoEscala / PASO_ESCALA_VERTICAL,
       labels: {
         formatter: (value: number) => formatCurrency(value),
-        style: { colors: baseContent },
+        style: {
+          colors: baseContent,
+          fontSize: "14px",
+          fontWeight: 600,
+        },
       },
     },
     grid: { borderColor: `${baseContent}1a`, strokeDashArray: 4 },
@@ -114,9 +125,13 @@ const buildOptions = (series: SerieConfig[]): ApexCharts.ApexOptions => {
       enabled: true,
       shared: true,
       intersect: false,
-      theme: "dark",
+      theme: esTemaOscuro ? "dark" : "light",
       x: { show: true },
       y: { formatter: (value: number) => formatCurrency(value) },
+      style: {
+        fontSize: "12px",
+        fontFamily: "inherit",
+      },
     },
   };
 };
