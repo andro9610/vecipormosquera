@@ -72,8 +72,8 @@ export const Wizard = ({ icon, title, steps, onFinish, onStep, finishLabel = "Fi
   };
 
   return (
-    <section className="surface-organic backdrop-blur md:m-8 sm:m-4">
-      <header className="divider-soft flex flex-col gap-4 border-b px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5">
+    <section className="md:m-8 sm:m-4">
+      <header className="flex flex-col gap-4 border-b border-base-content/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5">
         <div className="flex items-center gap-4">
           <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/12 text-primary">
             <MaterialIcon icon={icon ?? "search_insights"} weight={600} opticalSize={30} label="Formulario de solicitud" />
@@ -84,10 +84,8 @@ export const Wizard = ({ icon, title, steps, onFinish, onStep, finishLabel = "Fi
             </div>
       </header>
 
-      <section
-        className="surface-panel overflow-hidden rounded-2xl border border-base-200/60 bg-base-100 shadow-sm"
-        data-stepper={`{"currentIndex": ${currentStep + 1}, "mode": "non-linear"}`}>
-        <div className="border-b border-base-200/60 p-4 md:p-5">
+      <section className="overflow-hidden" data-stepper={`{"currentIndex": ${currentStep + 1}, "mode": "non-linear"}`}>
+        <div className="border-b border-base-content/10 p-4 md:p-5">
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
               <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-content">

@@ -30,14 +30,14 @@ export const generateDocument = async <K extends DocumentKind>(
 ) => {
   try {
     const strategy = documentStrategies[kind] as (state: DocumentDataMap[K]) => TemplateGeneration;
-    const { templateUrl, filePrefix, replacementMaps } = strategy(data);
+    const { templateUrl, filePrefix, counterName, replacementMaps } = strategy(data);
     const blob = await buildDocumentBlob(templateUrl, replacementMaps);
 
     downloadBlob(blob, buildFileName(filePrefix));
 
     if (!options.skipCounter) {
       try {
-        await incrementCounter(filePrefix.toUpperCase());
+        await incrementCounter(counterName);
         await queryClient.invalidateQueries({ queryKey: ["counter"] });
       } catch (counterError) {
         console.error("No se pudo actualizar el contador de documentos", counterError);

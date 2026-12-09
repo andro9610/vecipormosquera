@@ -1,5 +1,6 @@
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { DEFAULT_MUNICIPIO } from "../components/toolsPage/const/const";
+import { CalculadoraCatastral } from "../components/toolsPage/calculadoraCatastral/calculadoraCatastral";
 import { ExpeditionForm } from "../components/toolsPage/expeditionForm/expeditionForm";
 import { ExpeditionProvider } from "../components/toolsPage/expeditionForm/context/expeditionContext";
 import { ReconsiderationForm } from "../components/toolsPage/reconsiderationForm/reconsiderationForm";
@@ -45,6 +46,7 @@ export const RoutesComponent: React.FC = () => {
               </ExpeditionProvider>
             }
           />
+          <Route path="calculadoraCatastral" element={<CalculadoraCatastral />} />
         </Route>
         <Route path="backdoor/*" element={<Outlet />}>
           <Route
