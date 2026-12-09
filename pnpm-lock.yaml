@@ -23,6 +23,9 @@ importers:
       '@tanstack/react-query':
         specifier: ^5.102.8
         version: 5.102.8(react@19.2.8)
+      apexcharts:
+        specifier: ^8.10.0
+        version: 8.10.0
       bootstrap:
         specifier: ^5.3.8
         version: 5.3.8(@popperjs/core@2.11.8)
@@ -47,6 +50,9 @@ importers:
       jszip:
         specifier: ^3.10.1
         version: 3.10.1
+      lodash:
+        specifier: ^4.18.1
+        version: 4.18.1
       material-symbols:
         specifier: ^0.47.0
         version: 0.47.0
@@ -1050,6 +1056,13 @@ packages:
     resolution: {integrity: sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ==}
     engines: {node: '>=8'}
 
+  apex-commons@0.11.1:
+    resolution: {integrity: sha512-NZSuYHD8Yhag7c9a7eeRoYjd01XaIRQ5bE2KBgZU3J59FSs9CzZa7kzYIIs5ibLfEGES3ShbD8aDYhqrMisKSQ==}
+
+  apexcharts@8.10.0:
+    resolution: {integrity: sha512-aX0/ukrXT0Cg9rHdFAmDgOFnEAq4zb263oZtlWHENP1xx+15iYS2hRKlQC4JCU54AO8Iwkw70LCk2FEr8hYL8A==}
+    engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
+
   aproba@2.1.0:
     resolution: {integrity: sha512-tLIEcj5GuR2RSTnxNKdkK0dJ/GrC7P38sUkiDmDuHfsHmbagTFAxDVIBltoklXEVIQ/f14IL8IMJ5pn9Hez1Ew==}
 
@@ -1613,6 +1626,9 @@ packages:
   locate-path@6.0.0:
     resolution: {integrity: sha512-iPZK6eYjbxRu3uB4/WZ3EsEIMJFMqAoopl3R+zuq0UjcAm/MO6KCweDgPfP3elTztoKP3KtnVHxTn2NHBSDVUw==}
     engines: {node: '>=10'}
+
+  lodash@4.18.1:
+    resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==}
 
   loose-envify@1.4.0:
     resolution: {integrity: sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==}
@@ -3087,6 +3103,12 @@ snapshots:
   ansi-regex@5.0.1:
     optional: true
 
+  apex-commons@0.11.1: {}
+
+  apexcharts@8.10.0:
+    dependencies:
+      apex-commons: 0.11.1
+
   aproba@2.1.0:
     optional: true
 
@@ -3602,6 +3624,8 @@ snapshots:
   locate-path@6.0.0:
     dependencies:
       p-locate: 5.0.0
+
+  lodash@4.18.1: {}
 
   loose-envify@1.4.0:
     dependencies:

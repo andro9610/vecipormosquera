@@ -10,14 +10,15 @@ export type FaqItem = {
 type FaqAccordionProps = {
   items: FaqItem[];
   title?: string;
+  showTitle?: boolean;
 };
 
-export const FaqAccordion = ({ items, title = "Preguntas frecuentes" }: FaqAccordionProps) => {
+export const FaqAccordion = ({ items, title = "Preguntas frecuentes", showTitle = true }: FaqAccordionProps) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <section aria-label={title}>
-      <h2 className="text-xl font-semibold md:text-2xl">{title}</h2>
+      {showTitle && <h2 className="text-xl font-semibold md:text-2xl">{title}</h2>}
       <div className="accordion space-y-3">
         {items.map((item, index) => {
           const isOpen = openIndex === index;

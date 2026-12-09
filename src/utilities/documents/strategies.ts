@@ -15,6 +15,7 @@ export type DocumentKind = "revision" | "reconsideracion" | "expedicion";
 export type TemplateGeneration = {
   templateUrl: string;
   filePrefix: string;
+  counterName: string;
   replacementMaps: ReplacementMap[];
 };
 
@@ -50,6 +51,7 @@ const claimantReplacements = (solicitante: ClaimantInfo): ReplacementMap =>
 const revisionStrategy = (data: RequirementsState): TemplateGeneration => ({
   templateUrl: revisionTemplateUrl,
   filePrefix: "Solicitud_Revision",
+  counterName: "SOLICITUD_REVISION",
   replacementMaps: [
     claimantReplacements(data.solicitante),
     new Map<string, string>([
@@ -68,6 +70,7 @@ const revisionStrategy = (data: RequirementsState): TemplateGeneration => ({
 const reconsiderationStrategy = (data: ReconsiderationState): TemplateGeneration => ({
   templateUrl: reconsiderationTemplateUrl,
   filePrefix: "Recurso_Reconsideracion",
+  counterName: "RECURSO_RECONSIDERACION",
   replacementMaps: [
     claimantReplacements(data.solicitante),
     new Map<string, string>([
@@ -84,6 +87,7 @@ const reconsiderationStrategy = (data: ReconsiderationState): TemplateGeneration
 const expeditionStrategy = (data: ExpeditionState): TemplateGeneration => ({
   templateUrl: expeditionTemplateUrl,
   filePrefix: "Solicitud_Expedicion_Predial",
+  counterName: "SOLICITUD_EXPEDICION_PREDIAL",
   replacementMaps: [
     claimantReplacements(data.solicitante),
     new Map<string, string>([
