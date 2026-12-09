@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { MaterialIcon } from "../materialIcon/MaterialIcon";
 
 // TODO: Llevar el tipado del item a un archivo aparte
 export type FaqItem = {
   question: string;
-  answer: string;
+  answer: ReactNode;
 };
 
 type FaqAccordionProps = {
@@ -56,7 +56,7 @@ export const FaqAccordion = ({ items, title = "Preguntas frecuentes", showTitle 
                 aria-labelledby={questionId}>
                 <div className="overflow-hidden">
                   <div className="px-5 pb-4">
-                    <p className="text-base-content/80 font-normal">{item.answer}</p>
+                    <div className="text-base-content/80 font-normal">{item.answer}</div>
                   </div>
                 </div>
               </div>
