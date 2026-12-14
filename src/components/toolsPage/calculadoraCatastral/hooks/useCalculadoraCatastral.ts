@@ -4,7 +4,7 @@ import { queryClient } from "../../../../services/queryClient";
 import { CALCULADORA_IMPUESTO_COUNTER_NAME, VALORES_INICIALES } from "../const/calculadoraConst";
 import type { CalculadoraFieldName, CalculadoraValues, CobroMode } from "../types/calculadoraTypes";
 import { calcularCobro } from "../utilities/calcularCobro";
-import { formatCurrencyInput, parseDecimal, parseInteger } from "../utilities/currencyUtilities";
+import { formatCurrencyInput, formatDecimalInput, parseDecimal, parseInteger } from "../utilities/currencyUtilities";
 
 export const useCalculadoraCatastral = () => {
   const [values, setValues] = useState<CalculadoraValues>(VALORES_INICIALES);
@@ -14,7 +14,7 @@ export const useCalculadoraCatastral = () => {
   const updateField = (field: CalculadoraFieldName, value: string) => {
     setValues((current) => ({
       ...current,
-      [field]: field === "tarifaPorMil" ? value : formatCurrencyInput(value),
+      [field]: field === "tarifaPorMil" ? formatDecimalInput(value) : formatCurrencyInput(value),
     }));
     setShowResults(false);
   };

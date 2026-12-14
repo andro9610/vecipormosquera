@@ -43,8 +43,8 @@ export const CALCULADORA_FIELDS: CalculadoraFieldConfig[] = [
   {
     name: "tarifaPorMil",
     label: "Tarifa del impuesto predial (por mil)",
-    placeholder: "Ej: 10",
-    type: "number",
+    placeholder: "Ej: 7,6",
+    type: "text",
     inputMode: "decimal",
   },
   {
