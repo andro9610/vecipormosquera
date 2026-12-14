@@ -20,8 +20,14 @@ export const parseInteger = (value: string) => {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
 };
 
+export const formatDecimalInput = (value: string) => {
+  const normalized = value.replace(/[^\d.,]/g, "").replace(/\./g, ",");
+  const [integer, ...decimals] = normalized.split(",");
+  return decimals.length > 0 ? `${integer},${decimals.join("")}` : integer;
+};
+
 export const parseDecimal = (value: string) => {
-  const parsed = Number(value.replace(/\./g, "").replace(",", "."));
+  const parsed = Number(value.trim().replace(",", "."));
   return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
 };
 
