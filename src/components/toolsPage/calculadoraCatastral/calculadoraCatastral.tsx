@@ -5,8 +5,18 @@ import { EvolucionCobroChart } from "./components/evolucionCobroChart";
 import { useCalculadoraCatastral } from "./hooks/useCalculadoraCatastral";
 
 export const CalculadoraCatastral: React.FC = () => {
-  const { values, updateField, mode, cambiarModo, showResults, calcular, resultado, entrada } =
-    useCalculadoraCatastral();
+  const {
+    values,
+    updateField,
+    mode,
+    cambiarModo,
+    showResults,
+    calcular,
+    resultado,
+    entrada,
+    incluirAporte,
+    setIncluirAporte,
+  } = useCalculadoraCatastral();
 
   return (
     <section className="mx-auto w-full max-w-5xl space-y-6">
@@ -27,10 +37,22 @@ export const CalculadoraCatastral: React.FC = () => {
 
       <CalculadoraForm values={values} onChangeField={updateField} onSubmit={calcular} />
 
-      {showResults && <CalculadoraResultado resultado={resultado} mode={mode} onModeChange={cambiarModo} />}
+      {showResults && (
+        <CalculadoraResultado
+          resultado={resultado}
+          mode={mode}
+          onModeChange={cambiarModo}
+          incluirAporte={incluirAporte}
+          onToggleAporte={setIncluirAporte}
+        />
+      )}
 
       {showResults && resultado.tieneValores && (
-        <EvolucionCobroChart avaluo={entrada.avaluo} tarifaPorMil={entrada.tarifaPorMil} />
+        <EvolucionCobroChart
+          avaluo={entrada.avaluo}
+          tarifaPorMil={entrada.tarifaPorMil}
+          valorPagado={entrada.valorPagado}
+        />
       )}
 
       <p className="flex items-start gap-1.5 text-xs italic text-base-content/55">
