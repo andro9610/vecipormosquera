@@ -10,6 +10,7 @@ export const useCalculadoraCatastral = () => {
   const [values, setValues] = useState<CalculadoraValues>(VALORES_INICIALES);
   const [mode, setMode] = useState<CobroMode>("nuevo");
   const [showResults, setShowResults] = useState(false);
+  const [incluirAporte, setIncluirAporte] = useState(true);
 
   const updateField = (field: CalculadoraFieldName, value: string) => {
     setValues((current) => ({
@@ -28,7 +29,7 @@ export const useCalculadoraCatastral = () => {
     [values],
   );
 
-  const resultado = useMemo(() => calcularCobro(entrada, mode), [entrada, mode]);
+  const resultado = useMemo(() => calcularCobro(entrada, mode, incluirAporte), [entrada, mode, incluirAporte]);
 
   const calcular = async () => {
     setShowResults(true);
@@ -43,5 +44,16 @@ export const useCalculadoraCatastral = () => {
 
   const cambiarModo = (esNuevoCobro: boolean) => setMode(esNuevoCobro ? "nuevo" : "anterior");
 
-  return { values, updateField, mode, cambiarModo, showResults, calcular, resultado, entrada };
+  return {
+    values,
+    updateField,
+    mode,
+    cambiarModo,
+    showResults,
+    calcular,
+    resultado,
+    entrada,
+    incluirAporte,
+    setIncluirAporte,
+  };
 };

@@ -56,7 +56,7 @@ const estrategiaCobroNuevo: EstrategiaCobro = (entrada) => {
     conceptos: [
       {
         clave: "impuesto",
-        etiqueta: "Impuesto logrado (Acuerdo municipal 032 de 2026)",
+        etiqueta: "Impuesto logrado (Acuerdo municipal 025 de 2026)",
         valor: impuestoLogrado,
         valorTachado: impuestoPleno,
         etiquetaDescuento: ETIQUETA_DESCUENTO_ACUERDO,

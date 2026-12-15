@@ -8,6 +8,8 @@ type CalculadoraResultadoProps = {
   resultado: CalculadoraResultadoModel;
   mode: CobroMode;
   onModeChange: (esNuevoCobro: boolean) => void;
+  incluirAporte: boolean;
+  onToggleAporte: (incluir: boolean) => void;
 };
 
 const MensajeSaldoAFavor: React.FC<{ saldoAFavor: number }> = ({ saldoAFavor }) => (
@@ -25,7 +27,13 @@ const MensajeSinValores: React.FC = () => (
   </p>
 );
 
-export const CalculadoraResultado: React.FC<CalculadoraResultadoProps> = ({ resultado, mode, onModeChange }) => (
+export const CalculadoraResultado: React.FC<CalculadoraResultadoProps> = ({
+  resultado,
+  mode,
+  onModeChange,
+  incluirAporte,
+  onToggleAporte,
+}) => (
   <section className="space-y-4 border-t border-base-content/10 pt-5">
     <div className="space-y-3">
       <h2 className="text-xl font-semibold md:text-2xl">Resultado</h2>
@@ -52,7 +60,7 @@ export const CalculadoraResultado: React.FC<CalculadoraResultadoProps> = ({ resu
             totalTachadoSinAporte={resultado.totalTachadoSinAporte}
           />
         )}
-        <DetalleConceptos conceptos={resultado.conceptos} />
+        <DetalleConceptos conceptos={resultado.conceptos} incluirAporte={incluirAporte} onToggleAporte={onToggleAporte} />
       </div>
     ) : (
       <MensajeSinValores />

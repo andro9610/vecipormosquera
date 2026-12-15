@@ -11,10 +11,16 @@ type FaqAccordionProps = {
   items: FaqItem[];
   title?: string;
   showTitle?: boolean;
+  defaultOpen?: boolean;
 };
 
-export const FaqAccordion = ({ items, title = "Preguntas frecuentes", showTitle = true }: FaqAccordionProps) => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+export const FaqAccordion = ({
+  items,
+  title = "Preguntas frecuentes",
+  showTitle = true,
+  defaultOpen = true,
+}: FaqAccordionProps) => {
+  const [openIndex, setOpenIndex] = useState<number | null>(defaultOpen ? 0 : null);
 
   return (
     <section aria-label={title}>

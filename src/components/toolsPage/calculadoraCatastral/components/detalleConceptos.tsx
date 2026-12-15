@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { FaqAccordion } from "../../../../fragments/faqAccordion/faqAccordion";
 import { Note } from "../../../../fragments/note/note";
 import { TEXTO_APORTE_VOLUNTARIO } from "../const/calculadoraConst";
@@ -7,9 +6,11 @@ import { formatCurrency } from "../utilities/currencyUtilities";
 
 type DetalleConceptosProps = {
   conceptos: Concepto[];
+  incluirAporte: boolean;
+  onToggleAporte: (incluir: boolean) => void;
 };
 
-export const DetalleConceptos: React.FC<DetalleConceptosProps> = ({ conceptos }) => {
+export const DetalleConceptos: React.FC<DetalleConceptosProps> = ({ conceptos, incluirAporte, onToggleAporte }) => {
   const tieneAporte = conceptos.some((concepto) => concepto.clave === "aporte");
 
   return (
@@ -18,37 +19,51 @@ export const DetalleConceptos: React.FC<DetalleConceptosProps> = ({ conceptos })
         ¿Exactamente qué estoy pagando?
       </p>
 
-      <div className="surface-panel flex flex-wrap items-stretch gap-3 p-5">
-        {conceptos.map((concepto) => (
-          <Fragment key={concepto.clave}>
-            {concepto.operador && (
-              <span className="self-center text-4xl font-light text-base-content/50">{concepto.operador}</span>
-            )}
-            <div className="min-w-40 flex-1">
-              <div className="flex flex-wrap items-baseline gap-2">
-                <span className="text-xl font-bold leading-tight text-base-content">{formatCurrency(concepto.valor)}</span>
+      <div className="surface-panel divide-y divide-base-content/10 p-5">
+        {conceptos.map((concepto) => {
+          const esDescuento = concepto.operador === "−";
+          const claseColor =
+            concepto.valor === 0 ? "text-base-content/50" : esDescuento ? "text-success" : "text-error";
+          const signo = concepto.valor === 0 ? "" : esDescuento ? "− " : "+ ";
+
+          return (
+            <div key={concepto.clave} className="flex items-start justify-between gap-4 py-2.5 first:pt-0 last:pb-0">
+              <div className="flex flex-wrap items-center gap-2">
+                {concepto.clave === "aporte" && (
+                  <input
+                    type="checkbox"
+                    className="checkbox checkbox-sm"
+                    checked={incluirAporte}
+                    onChange={(event) => onToggleAporte(event.target.checked)}
+                  />
+                )}
+                <span className="text-base font-medium uppercase tracking-wide text-base-content">{concepto.etiqueta}</span>
+                {concepto.etiquetaDescuento && (
+                  <span className="inline-block rounded-full bg-success px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-success-content">
+                    {concepto.etiquetaDescuento}
+                  </span>
+                )}
+              </div>
+              <div className="flex shrink-0 flex-wrap items-baseline justify-end gap-2">
                 {concepto.valorTachado !== undefined && (
                   <span className="text-sm font-medium text-base-content/45 line-through">
                     {formatCurrency(concepto.valorTachado)}
                   </span>
                 )}
-              </div>
-              <span className="mt-1 block text-sm font-medium uppercase leading-snug tracking-wide text-base-content/70">
-                {concepto.etiqueta}
-              </span>
-              {concepto.etiquetaDescuento && (
-                <span className="mt-2 inline-block rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary-content">
-                  {concepto.etiquetaDescuento}
+                <span className={`text-lg font-bold leading-tight ${claseColor}`}>
+                  {signo}
+                  {formatCurrency(concepto.valor)}
                 </span>
-              )}
+              </div>
             </div>
-          </Fragment>
-        ))}
+          );
+        })}
       </div>
 
       {tieneAporte && (
         <FaqAccordion
           showTitle={false}
+          defaultOpen={false}
           items={[
             {
               question: "¿Que es el aporte voluntario?",
